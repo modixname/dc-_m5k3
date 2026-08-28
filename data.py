@@ -25,7 +25,7 @@ def add_film_to_json(film_data: dict, file_path: str = "data.json") -> None:
         films.append(film_data)
         save_films(films, file_path)
 
-# --- Завдання 1: Пошук за актором ---
+# 1
 def search_films_by_actor(actor_name: str, file_path: str = "data.json") -> List[dict]:
     if not actor_name or not actor_name.strip():
         return []
@@ -37,7 +37,6 @@ def search_films_by_actor(actor_name: str, file_path: str = "data.json") -> List
     if isinstance(films, list):
         for index, film in enumerate(films):
             actors = [a.lower() for a in film.get("actors", [])]
-            # Перевіряємо наявність у списку акторів або в описі фільму
             description = film.get("description", "").lower()
             
             if any(actor_name in a for a in actors) or (actor_name in description):
@@ -47,7 +46,7 @@ def search_films_by_actor(actor_name: str, file_path: str = "data.json") -> List
                 
     return results
 
-# --- Завдання 2: Фільтрація за кількома критеріями (Жанр та Рік) ---
+#2
 def filter_films(genre: Optional[str] = None, year: Optional[int] = None, file_path: str = "data.json") -> List[dict]:
     films = get_films(file_path)
     results = []
@@ -70,9 +69,8 @@ def filter_films(genre: Optional[str] = None, year: Optional[int] = None, file_p
                 
     return results
 
-# --- Завдання 3: Обробка винятків та перевірка даних для видалення та редагування ---
+#3
 def delete_film_by_id(film_id: Any, file_path: str = "data.json") -> bool:
-    # Перевіряємо тип і значення ID
     if film_id is None:
         raise ValueError("ID фільму не може бути порожнім.")
     
@@ -107,7 +105,6 @@ def edit_film_by_id(film_id: Any, new_data: dict, file_path: str = "data.json") 
     films = get_films(file_path)
     if isinstance(films, list):
         if 0 <= film_id < len(films):
-            # Оновлюємо лише передані поля
             films[film_id].update(new_data)
             save_films(films, file_path)
             return True
