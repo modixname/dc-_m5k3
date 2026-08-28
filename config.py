@@ -1,1 +1,1 @@
-BOT_TOKEN = "8525716913:AAEz1wdwVRQg9tlGp5WPgNfME18lWn-xILY"
+BOT_TOKEN = не покажу ^o^
