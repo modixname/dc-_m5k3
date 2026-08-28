@@ -45,7 +45,7 @@ async def films(message: Message) -> None:
     markup = films_keyboard_markup(films_list=data)
     await message.answer("Перелік фільмів:", reply_markup=markup)
 
-# --- Завдання 1: Пошук за актором ---
+#1
 @dp.message(SEARCH_ACTOR_COMMAND)
 async def start_search_actor(message: Message, state: FSMContext) -> None:
     await state.set_state(SearchActorState.actor_name)
@@ -68,7 +68,7 @@ async def process_search_actor(message: Message, state: FSMContext) -> None:
     markup = films_keyboard_markup(films_list=results)
     await message.answer(f"🎬 Фільми за участю '{actor}':", reply_markup=markup)
 
-# --- Завдання 2: Фільтрація за жанром і роком ---
+#2
 @dp.message(FILTER_COMMAND)
 async def start_filter(message: Message, state: FSMContext) -> None:
     await state.set_state(FilterState.genre)
@@ -110,7 +110,7 @@ async def process_filter_year(message: Message, state: FSMContext) -> None:
     markup = films_keyboard_markup(films_list=results)
     await message.answer("🔍 Результати фільтрації:", reply_markup=markup)
 
-# --- Завдання 3: Видалення з обробкою винятків ---
+#3
 @dp.callback_query(DeleteFilmCallback.filter())
 async def process_delete_film(callback: CallbackQuery, callback_data: DeleteFilmCallback) -> None:
     try:
